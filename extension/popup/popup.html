@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amul Stock Alarm</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          <span class="brand-title">Amul Stock Alarm</span>
+        </div>
+        <div id="statusBadge" class="status-pill status-unknown">
+          <span class="status-dot"></span>
+          <span id="statusText">Checking...</span>
+        </div>
+      </div>
+      <p class="brand-subtitle">Real-time stock monitor & loud siren alert</p>
+    </header>
+
+    <!-- Main Settings Form -->
+    <main class="content-body">
+      <!-- Product Selection -->
+      <div class="form-group">
+        <label for="productSelect" class="form-label">
+          <span>Target Product</span>
+          <span class="badge-protein">High Protein</span>
+        </label>
+        <select id="productSelect" class="form-select">
+          <option value="amul-high-protein-plain-lassi-200-ml-or-pack-of-30" data-name="Amul High Protein Plain Lassi, 200 mL (Pack of 30)">
+            🥛 High Protein Plain Lassi (200ml x 30)
+          </option>
+          <option value="amul-high-protein-blueberry-lassi-200-ml-or-pack-of-30" data-name="Amul High Protein Blueberry Lassi, 200 mL (Pack of 30)">
+            🫐 High Protein Blueberry Lassi (200ml x 30)
+          </option>
+          <option value="amul-high-protein-rose-lassi-200-ml-or-pack-of-30" data-name="Amul High Protein Rose Lassi, 200 mL (Pack of 30)">
+            🌹 High Protein Rose Lassi (200ml x 30)
+          </option>
+          <option value="amul-high-protein-buttermilk-200-ml-or-pack-of-30" data-name="Amul High Protein Buttermilk, 200 mL (Pack of 30)">
+            🧈 High Protein Buttermilk (200ml x 30)
+          </option>
+          <option value="amul-high-protein-milk-250-ml-or-pack-of-30" data-name="Amul High Protein Milk, 250 mL (Pack of 30)">
+            🥛 High Protein Milk (250ml x 30)
+          </option>
+          <option value="amul-whey-protein-32-g-sachets-pack-of-30" data-name="Amul Whey Protein 32g (Pack of 30)">
+            ⚡ Amul Whey Protein (Pack of 30)
+          </option>
+          <option value="custom" data-name="Custom Product">
+            ✏️ Custom Product URL / Alias...
+          </option>
+        </select>
+      </div>
+
+      <!-- Custom Alias Field (conditionally shown) -->
+      <div id="customAliasGroup" class="form-group hidden">
+        <label for="customAliasInput" class="form-label">Product URL / Alias</label>
+        <input type="text" id="customAliasInput" class="form-input" placeholder="e.g. amul-high-protein-plain-lassi-200-ml-or-pack-of-30">
+      </div>
+
+      <!-- Pincode & Interval Row -->
+      <div class="form-row">
+        <div class="form-group col">
+          <label for="pincodeInput" class="form-label">Delivery Pincode</label>
+          <input type="text" id="pincodeInput" class="form-input" placeholder="e.g. 110001" maxlength="6">
+        </div>
+        <div class="form-group col">
+          <label for="intervalSelect" class="form-label">Check Interval</label>
+          <select id="intervalSelect" class="form-select">
+            <option value="0.5">Every 30 sec</option>
+            <option value="1" selected>Every 1 min</option>
+            <option value="2">Every 2 min</option>
+            <option value="5">Every 5 min</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Alarm & Notification Toggles -->
+      <div class="toggle-card">
+        <div class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-title">🔊 Loud Audio Siren</span>
+            <span class="toggle-desc">Plays loud alarm buzzer when in stock</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="soundAlarmToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-title">🔔 Desktop Notification</span>
+            <span class="toggle-desc">Direct popup with 'Buy Now' button</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="desktopNotifToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-title">⚡ Auto-Open Amul Tab</span>
+            <span class="toggle-desc">Instantly open checkout page</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoOpenTabToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-grid">
+        <button id="testAlarmBtn" class="btn btn-secondary">
+          <span class="btn-icon">🔊</span>
+          <span id="testAlarmText">Test Siren</span>
+        </button>
+        <button id="checkNowBtn" class="btn btn-primary">
+          <span class="btn-icon">🔄</span>
+          <span id="checkNowText">Check Now</span>
+        </button>
+      </div>
+
+      <!-- Direct Buy Link Button -->
+      <a id="buyNowLink" href="https://shop.amul.com/en/product/amul-high-protein-plain-lassi-200-ml-or-pack-of-30" target="_blank" class="btn btn-brand">
+        <span>🛒 Open Amul Product Page</span>
+        <span class="external-icon">↗</span>
+      </a>
+
+      <!-- Status Logs Footer -->
+      <div class="status-footer">
+        <div class="last-check-row">
+          <span>Last Checked:</span>
+          <span id="lastCheckTime" class="mono-time">Never</span>
+        </div>
+        <div id="checkMessage" class="check-message">Ready to monitor</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

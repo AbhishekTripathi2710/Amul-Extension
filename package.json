@@ -1,0 +1,12 @@
+{
+  "name": "amul-stock-alert-system",
+  "version": "1.0.0",
+  "description": "Amul High Protein Lassi & Products Stock Alert Chrome Extension and Background Monitor",
+  "scripts": {
+    "start:bot": "cd monitor-bot && npm start",
+    "build:bot": "cd monitor-bot && npm run build"
+  },
+  "keywords": ["amul", "stock-alert", "chrome-extension", "telegram-bot"],
+  "author": "",
+  "license": "MIT"
+}

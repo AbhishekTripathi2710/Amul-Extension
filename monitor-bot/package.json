@@ -1,0 +1,19 @@
+{
+  "name": "amul-stock-monitor-bot",
+  "version": "1.0.0",
+  "description": "24/7 Standalone Amul High Protein Product Stock Monitor Bot with Telegram, Discord & Audio alerts",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
